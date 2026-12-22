@@ -37,7 +37,7 @@ Implementation notes:
 
 Requirements:
 
-- Go 1.26+
+- Go 1.27+
 - Swift 6.2+ if you want to run generated-code compilation checks
 
 Install with Homebrew after the tap repository exists and a tagged release has published the formula:

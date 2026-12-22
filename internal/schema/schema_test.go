@@ -63,6 +63,29 @@ func TestParseDocumentsSingleAndArray(t *testing.T) {
 	}
 }
 
+func TestParseDocumentsPreservesSpaceRef(t *testing.T) {
+	t.Parallel()
+
+	docs, err := ParseDocuments([]byte(`{
+		"lexicon": 1,
+		"id": "com.atproto.space.defs",
+		"defs": {
+			"entry": {
+				"type": "object",
+				"properties": {
+					"space": { "type": "string", "format": "space-ref" }
+				}
+			}
+		}
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := docs[0].Defs["entry"].Properties["space"].Format; got != "space-ref" {
+		t.Fatalf("expected space-ref format, got %q", got)
+	}
+}
+
 func TestParseDocumentsPreservesStringEnum(t *testing.T) {
 	t.Parallel()
 
